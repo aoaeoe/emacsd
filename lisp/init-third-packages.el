@@ -145,20 +145,25 @@
   :config
   (doom-modeline-mode 1))
 
-(use-package eldoc-box
-    :diminish (eldoc-box-hover-at-point-mode)
-    :custom
-    (eldoc-box-lighter nil)
-    (eldoc-box-only-multi-line t)
-    (eldoc-box-clear-with-C-g t)
-    :custom-face
-    (eldoc-box-border ((t (:inherit posframe-border :background unspecified))))
-    (eldoc-box-body ((t (:inherit tooltip))))
-    :hook ((eglot--managed-mode . eldoc-box-hover-at-point-mode)
-           (eldoc-mode . eldoc-box-hover-at-point-mode))
-    :config
-    (setf (alist-get 'left-fringe eldoc-box-frame-parameters) 8
-            (alist-get 'right-fringe eldoc-box-frame-parameters) 8))
+;; (use-package eldoc-box
+;;     :diminish (eldoc-box-hover-at-point-mode)
+;;     :custom
+;;     (eldoc-box-lighter nil)
+;;     (eldoc-box-only-multi-line t)
+;;     (eldoc-box-clear-with-C-g t)
+;;     :custom-face
+;;     (eldoc-box-border ((t (:inherit posframe-border :background unspecified))))
+;;     (eldoc-box-body ((t (:inherit tooltip))))
+;;     :hook ((eglot--managed-mode . eldoc-box-hover-at-point-mode)
+;;            (eldoc-mode . eldoc-box-hover-at-point-mode))
+;;     :config
+;;     (setf (alist-get 'left-fringe eldoc-box-frame-parameters) 8
+;;             (alist-get 'right-fringe eldoc-box-frame-parameters) 8))
+(use-package eldoc-mouse
+  :defer 1
+  :hook
+  (eglot-managed-mode . eldoc-mouse-mode)
+  (emacs-lisp-mode . eldoc-mouse-mode))
 
 (provide 'init-third-packages)
 
