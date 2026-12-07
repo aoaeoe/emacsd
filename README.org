@@ -1,1 +1,35 @@
 * This is my current emacs configuration.
+If use macos:
+#+begin_src lisp
+  (defun my/getenv-path()
+   "Instead of exec-path!"
+   (interactive)
+   (condition-case err
+       (let ((path (with-temp-buffer
+                     (insert-file-contents-literally "~/.emacs.d/.path")
+                     (buffer-string))))
+         (setenv "PATH" path)
+         (setq exec-path (append (parse-colon-path path) (list exec-directory))))
+     (error (warn "%s" (error-message-string err)))))
+
+  (when (file-exists-p "~/.emacs.d/.path")
+   (add-hook 'after-init-hook #'my/getenv-path))
+#+end_src
+
+If use nixos:
+#+begin_src lisp
+  (let ((path-file (expand-file-name "~/.emacs.d/.path")))
+  (when (file-readable-p path-file)
+    (with-temp-buffer
+      (insert-file-contents path-file)
+      (let ((path (string-trim (buffer-string))))
+        (setenv "PAHT" path)
+        (setq exec-path
+              (append (parse-colon-path path)
+                      (list exec-directory)))))))
+
+;; Ensure NixOS system binaries are available
+(add-to-list 'exec-path "/run/current-system/sw/bin")
+#+end_src
+
+and remember to set: =treesit-install-language-grammar.=
