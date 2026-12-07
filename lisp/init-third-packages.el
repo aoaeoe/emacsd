@@ -9,19 +9,19 @@
 
 ;; Set PATH and `exec-path'
 ;; $ fish -lc 'printf "%s\n" "$PATH"' > ~/.emacs.d/.path
-(defun my/getenv-path()
-  "Instead of exec-path!"
-  (interactive)
-  (condition-case err
-      (let ((path (with-temp-buffer
-                    (insert-file-contents-literally "~/.emacs.d/.path")
-                    (buffer-string))))
-        (setenv "PATH" path)
-        (setq exec-path (append (parse-colon-path path) (list exec-directory))))
-    (error (warn "%s" (error-message-string err)))))
-
-(when (file-exists-p "~/.emacs.d/.path")
-  (add-hook 'after-init-hook #'my/getenv-path))
+;;(defun my/getenv-path()
+;;  "Instead of exec-path!"
+;;  (interactive)
+;;  (condition-case err
+;;      (let ((path (with-temp-buffer
+;;                    (insert-file-contents-literally "~/.emacs.d/.path")
+;;                    (buffer-string))))
+;;        (setenv "PATH" path)
+;;        (setq exec-path (append (parse-colon-path path) (list exec-directory))))
+;;    (error (warn "%s" (error-message-string err)))))
+;;
+;;(when (file-exists-p "~/.emacs.d/.path")
+;;  (add-hook 'after-init-hook #'my/getenv-path))
 
 ;; format all, formatter for almost languages
 ;; great for programmers
@@ -160,7 +160,7 @@
 ;;     (setf (alist-get 'left-fringe eldoc-box-frame-parameters) 8
 ;;             (alist-get 'right-fringe eldoc-box-frame-parameters) 8))
 (use-package eldoc-mouse
-  :defer 1
+  :ensure t
   :hook
   (eglot-managed-mode . eldoc-mouse-mode)
   (emacs-lisp-mode . eldoc-mouse-mode))

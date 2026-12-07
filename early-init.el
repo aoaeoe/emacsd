@@ -4,6 +4,20 @@
 ;; Runs before package and UI initializetion happens.
 ;;; Code:
 
+;; NixOS PATH configuration
+(let ((path-file (expand-file-name "~/.emacs.d/.path")))
+  (when (file-readable-p path-file)
+    (with-temp-buffer
+      (insert-file-contents path-file)
+      (let ((path (string-trim (buffer-string))))
+        (setenv "PAHT" path)
+        (setq exec-path
+              (append (parse-colon-path path)
+                      (list exec-directory)))))))
+
+;; Ensure NixOS system binaries are available
+(add-to-list 'exec-path "/run/current-system/sw/bin")
+
 (setq package-enable-at-startup nil)
 (setq use-package-compute-statistics t)
 
